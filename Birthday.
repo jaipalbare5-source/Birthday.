@@ -1,0 +1,364 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy 17th Birthday, Krutika 💖</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Dancing+Script:wght@400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --pink:#ffd6e8;
+      --lav:#e6e0ff;
+      --white:#ffffff;
+      --accent:#ff8fb1;
+      --glass: rgba(255,255,255,0.6);
+      --card-shadow: 0 10px 30px rgba(100,40,80,0.12);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Arial}
+    body{
+      background: radial-gradient(circle at 10% 10%,var(--pink),transparent 20%), radial-gradient(circle at 90% 90%,var(--lav),transparent 15%), linear-gradient(180deg,var(--white),#fff0f6 100%);
+      overflow:hidden;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    }
+    /* Center frame */
+    .stage{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px}
+    .card{width:980px;max-width:100%;background:linear-gradient(180deg,rgba(255,255,255,0.7), rgba(255,255,255,0.85));border-radius:var(--radius);box-shadow:var(--card-shadow);padding:28px;backdrop-filter: blur(6px);position:relative;overflow:hidden}/* Title */
+.title{font-family:'Pacifico',cursive;font-size:34px;color:#b93a6b;text-align:center;margin:6px 0}
+.subtitle{font-family:'Dancing Script',cursive;font-size:18px;color:#6b2b4d;text-align:center;margin-bottom:18px}
+
+/* pages */
+.page{display:none;opacity:0;transform:translateY(20px);transition:all 700ms cubic-bezier(.2,.9,.3,1);min-height:420px}
+.page.active{display:block;opacity:1;transform:none}
+
+/* Floating hearts clickable area */
+.hearts-area{position:relative;height:420px;border-radius:12px;background:linear-gradient(135deg, rgba(255,255,255,0.3), rgba(230,230,255,0.2));overflow:hidden}
+.click-heart{
+  position:absolute;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;touch-action:manipulation;
+  transition:transform .35s ease,opacity .4s ease;
+  filter: drop-shadow(0 6px 12px rgba(150,60,100,0.12));
+}
+.click-heart svg{width:62%;height:62%;transform:translateY(2px)}
+.click-heart.pulse{animation:pop .6s forwards}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.4)}100%{transform:scale(0.05);opacity:0}}
+
+/* heart float particles in background */
+.heart-particles{position:absolute;inset:0;pointer-events:none}
+.particle{position:absolute;font-size:18px;opacity:0.85;animation:floatUp linear infinite}
+@keyframes floatUp{0%{transform:translateY(20vh) scale(.8);opacity:0}10%{opacity:1}100%{transform:translateY(-120vh) scale(1.1);opacity:0}}
+
+/* wish message */
+.wish-msg{padding:18px;text-align:center}
+.wish-msg h2{font-family:'Dancing Script',cursive;font-size:36px;margin:10px 0;color:#7a2a4d}
+.wish-msg p{font-size:18px;line-height:1.5;color:#3b2b36}
+
+/* reasons pages */
+.reasons{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;padding:16px}
+.reason-card{width:45%;min-width:220px;background:var(--glass);padding:14px;border-radius:14px;box-shadow:0 6px 18px rgba(90,40,80,0.06);text-align:left;backdrop-filter: blur(6px)}
+.reason-card h3{margin:6px 0;font-size:18px;color:#6e2a4b}
+.pager{display:flex;justify-content:center;gap:12px;padding:12px}
+.btn{background:#fff;border-radius:12px;padding:10px 16px;border:1px solid rgba(120,40,80,0.08);cursor:pointer}
+
+/* final glowing text */
+.final-17{display:flex;align-items:center;justify-content:center;flex-direction:column;padding:24px}
+.final-17 h1{font-family:'Pacifico';font-size:44px;color:#ff5f95;text-shadow:0 6px 28px rgba(255,120,160,0.16)}
+.confetti{position:relative;height:140px;width:100%;margin-top:12px}
+
+/* surprise hug */
+.surprise{display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px}
+.hug-btn{font-family:'Dancing Script';padding:14px 18px;border-radius:999px;border:none;background:linear-gradient(90deg,#ffb6d6,#ffd1e8);font-size:18px;cursor:pointer;box-shadow:0 10px 28px rgba(255,100,140,0.12)}
+.hug-area{width:240px;height:240px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff, rgba(255,255,255,0.6));display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+
+/* heart burst */
+.burst{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.burst .h{position:absolute;opacity:0;transform:translateY(0) scale(.2)}
+.burst.show .h{animation:burstAnim 900ms forwards cubic-bezier(.2,.9,.4,1)}
+@keyframes burstAnim{0%{opacity:1;transform:translateY(0) scale(.2)}50%{transform:translateY(-40px) scale(1.15)}100%{opacity:0;transform:translateY(-140px) scale(.8)}}
+
+/* responsive tweaks */
+@media (max-width:720px){
+  .card{padding:18px}
+  .title{font-size:28px}
+  .click-heart{width:46px;height:46px}
+  .reason-card{width:100%}
+}
+
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="card" role="main">
+      <div class="title">Happy 17th Birthday, Krutika 💖</div>
+      <div class="subtitle">Made with all my love — Savan</div><!-- Page 1: Welcome Task -->
+  <section id="page-welcome" class="page active" aria-live="polite">
+    <div class="hearts-area" id="heartsArea">
+      <div style="position:absolute;left:18px;top:12px;font-weight:600;color:#7a2a4d">Hey Rika 💖 Before I wish you, you have to complete a small task!</div>
+      <div style="position:absolute;left:18px;top:42px;color:#5a2a44">Task: Click all floating hearts to unlock your birthday surprise.</div>
+      <!-- clickable hearts will be injected by JS -->
+      <div class="heart-particles" id="particles"></div>
+    </div>
+    <div style="display:flex;justify-content:center;padding-top:12px">
+      <div class="btn" id="helpTip">Tip: Tap each heart — they hide a kiss! 💋</div>
+    </div>
+  </section>
+
+  <!-- Page 2: Birthday Wish -->
+  <section id="page-wish" class="page" aria-hidden="true">
+    <div class="wish-msg">
+      <h2>Happy 17th Birthday, my dearest Krutika ❤️</h2>
+      <p>You're the best part of my life, my reason to smile, and my forever. I'm so lucky to call you mine. I wish all your dreams come true, because you are my dream come true.</p>
+    </div>
+    <div style="display:flex;justify-content:center;gap:12px;padding-top:12px">
+      <button class="btn" data-next="reasons-1">See why I love you (4/17)</button>
+    </div>
+  </section>
+
+  <!-- Reasons Pages -->
+  <section id="reasons" class="page" aria-hidden="true">
+    <div id="reasons-1" class="reasons-page active">
+      <div class="reasons">
+        <div class="reason-card"><h3>1. You're cute 💕</h3><p>Everything about you makes my heart melt.</p></div>
+        <div class="reason-card"><h3>2. You're a great dancer 💃</h3><p>Your moves light up the room.</p></div>
+        <div class="reason-card"><h3>3. You're responsible 🌸</h3><p>You handle things with grace and care.</p></div>
+        <div class="reason-card"><h3>4. You're caring 🤗</h3><p>You're always there when I need you.</p></div>
+      </div>
+      <div class="pager"><button class="btn" data-next="reasons-2">Next (5-8)</button></div>
+    </div>
+
+    <div id="reasons-2" class="reasons-page" style="display:none">
+      <div class="reasons">
+        <div class="reason-card"><h3>5. You can cook 🍳</h3><p>Your food is made with love and tastes amazing.</p></div>
+        <div class="reason-card"><h3>6. You punch me 😂</h3><p>Our playful fights are my favorite little moments.</p></div>
+        <div class="reason-card"><h3>7. You kiss me 😘</h3><p>Those kisses make the world stop.</p></div>
+        <div class="reason-card"><h3>8. You hug me 🤍</h3><p>Your hugs are my safe place.</p></div>
+      </div>
+      <div class="pager"><button class="btn" data-prev="reasons-1">Back</button><button class="btn" data-next="reasons-3">Next (9-12)</button></div>
+    </div>
+
+    <div id="reasons-3" class="reasons-page" style="display:none">
+      <div class="reasons">
+        <div class="reason-card"><h3>9. You're so pretty and hot 🔥</h3><p>Your beauty blows my mind.</p></div>
+        <div class="reason-card"><h3>10. You're a good student 📖</h3><p>You work hard and it inspires me.</p></div>
+        <div class="reason-card"><h3>11. You watch anime like me 🎌</h3><p>Sharing favorites makes everything better.</p></div>
+        <div class="reason-card"><h3>12. You're my comfort zone 🫂</h3><p>With you I can always be myself.</p></div>
+      </div>
+      <div class="pager"><button class="btn" data-prev="reasons-2">Back</button><button class="btn" data-next="reasons-4">Next (13-16)</button></div>
+    </div>
+
+    <div id="reasons-4" class="reasons-page" style="display:none">
+      <div class="reasons">
+        <div class="reason-card"><h3>13. You're so innocent 🌼</h3><p>Your purity is precious to me.</p></div>
+        <div class="reason-card"><h3>14. You're Krutika 💖</h3><p>Just the magic of your name and who you are.</p></div>
+        <div class="reason-card"><h3>15. Your expectations are not unreal ✨</h3><p>You dream reasonably and I love that.</p></div>
+        <div class="reason-card"><h3>16. You want me 💞</h3><p>Knowing you want me makes everything perfect.</p></div>
+      </div>
+      <div class="pager"><button class="btn" data-prev="reasons-3">Back</button><button class="btn" data-next="final-17">Final reason (17)</button></div>
+    </div>
+
+  </section>
+
+  <!-- Final (17th) -->
+  <section id="final-17" class="page" aria-hidden="true">
+    <div class="final-17">
+      <h1>17. I don't need any reason to love you — I'm already mad in your love, my dear Rika 💞</h1>
+      <div class="confetti" aria-hidden="true">
+        <!-- little moving hearts as confetti -->
+        <svg width="100%" height="100%" viewBox="0 0 600 140" preserveAspectRatio="none">
+          <defs>
+            <g id="sheart"><path d="M10 30 C 10 10, 40 10, 40 30 C 40 50, 10 70, 10 90 C 10 70, -20 50, 10 30 Z"></path></g>
+          </defs>
+          <!-- simple decorative hearts placed via JS for motion -->
+        </svg>
+      </div>
+      <div style="padding-top:8px"><button class="btn" data-next="surprise">See your surprise 🎁</button></div>
+    </div>
+  </section>
+
+  <!-- Surprise -->
+  <section id="surprise" class="page" aria-hidden="true">
+    <div class="surprise">
+      <div style="font-size:20px;text-align:center">Happy Birthday once again, my Krutika 💕<br/>This website is just for you, because you're my everything.<br/><strong>Always yours, Savan💝</strong></div>
+      <div class="hug-area" aria-hidden="true">
+        <div class="burst" id="burst"></div>
+        <button class="hug-btn" id="hugBtn">Click for your hug 🤗</button>
+      </div>
+      <div style="padding-top:8px;text-align:center;font-size:13px;color:#5a2a44">(Tip: clicking the hug will trigger a cute heart burst animation)</div>
+    </div>
+  </section>
+
+</div>
+
+  </div>  <!-- Hidden audio element: will be played programmatically after the task is completed to respect mobile autoplay rules --><audio id="bgAudio" loop src="piano_loop.mp3" preload="auto"></audio>
+
+  <script>
+    // ============= Utilities ==============
+    const qs = (s, el=document) => el.querySelector(s);
+    const qsa = (s, el=document) => Array.from(el.querySelectorAll(s));
+
+    // Page navigation helper
+    function showPage(id){
+      document.querySelectorAll('.page').forEach(p=>{p.classList.remove('active');p.setAttribute('aria-hidden','true')});
+      const node = document.getElementById(id);
+      if(node){ node.classList.add('active'); node.removeAttribute('aria-hidden'); window.scrollTo({top:0,behavior:'smooth'});}    
+    }
+
+    // =========== Floating clickable hearts =============
+    const totalHearts = 9; // number of clickable hearts required to unlock
+    let clickedCount = 0;
+
+    function rand(min,max){return Math.random()*(max-min)+min}
+    function createClickableHearts(){
+      const area = qs('#heartsArea');
+      for(let i=0;i<totalHearts;i++){
+        const h = document.createElement('div');
+        h.className = 'click-heart';
+        h.dataset.id = i;
+        // random pastel color for heart background
+        const bg = (i%2===0)?'linear-gradient(135deg,#fff0f6,#ffd6ea)':'linear-gradient(135deg,#f3ecff,#ffe8f4)';
+        h.style.background = bg;
+        // random position
+        const left = rand(6,86);
+        const top = rand(8,68);
+        h.style.left = left+'%';
+        h.style.top = top+'%';
+        h.innerHTML = `<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 20s-7-4.6-9-7.4C0.9 9.6 4 6 7.5 6 10 6 12 8 12 8s2-2 4.5-2C20 6 23.1 9.6 21 12.6 19 15.4 12 20 12 20z" fill="#ff6fa0"/></svg>`;
+        h.addEventListener('click',onHeartClick);
+        area.appendChild(h);
+      }
+    }
+
+    function onHeartClick(e){
+      const el = e.currentTarget;
+      if(el.classList.contains('done')) return;
+      el.classList.add('pulse','done');
+      clickedCount++;
+      // small sparkle effect
+      spawnTinySpark(el);
+      if(clickedCount>=totalHearts){
+        unlockSurprise();
+      }
+    }
+
+    function spawnTinySpark(el){
+      const r = document.createElement('div');
+      r.style.position='absolute';r.style.width='18px';r.style.height='18px';r.style.pointerEvents='none';
+      r.style.left='50%';r.style.top='10%';r.style.transform='translate(-50%,-50%)';
+      r.innerHTML='<svg viewBox="0 0 24 24" width="100%" height="100%"><path d="M12 2l1.9 5.7L19 9l-4.6 3.3L15.3 18 12 15.3 8.7 18l1  -5.7L5 9l5.1-1.3L12 2z" fill="#ffd1ec" opacity="0.9"/></svg>';
+      el.appendChild(r);
+      setTimeout(()=>r.remove(),700);
+    }
+
+    function unlockSurprise(){
+      // graceful transition
+      const area = qs('#heartsArea');
+      area.style.transition='opacity .9s ease'; area.style.opacity='0';
+      setTimeout(()=>{
+        showPage('page-wish');
+        // start background audio now (user already interacted)
+        try{const a = document.getElementById('bgAudio'); a.play().catch(()=>{});}catch(e){}
+      },900);
+    }
+
+    // ========== Heart particle background ===========
+    function spawnParticles(){
+      const particles = qs('#particles');
+      const texts = ['💕','💖','💞','💗','❣️','💘'];
+      for(let i=0;i<18;i++){
+        const p = document.createElement('div');
+        p.className='particle';
+        const size = rand(12,28);
+        p.style.fontSize=size+'px';
+        p.style.left = rand(2,92)+'%';
+        p.style.top = rand(40,90)+'%';
+        p.style.animationDuration = rand(8,18)+'s';
+        p.style.animationDelay = rand(0,6)+'s';
+        p.textContent = texts[Math.floor(rand(0,texts.length))];
+        particles.appendChild(p);
+      }
+    }
+
+    // =========== Reasons navigation =============
+    function wireNav(){
+      document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',e=>{
+        const t = e.currentTarget.dataset.next;
+        if(t.startsWith('reasons')){
+          // open reasons container if closed
+          showPage('reasons');
+          navigateReasons(t);
+        } else showPage(t);
+      }));
+      document.querySelectorAll('[data-prev]').forEach(b=>b.addEventListener('click',e=>{
+        const t = e.currentTarget.dataset.prev; showPage('reasons'); navigateReasons(t);
+      }));
+    }
+    function navigateReasons(id){
+      // hide all reasons pages inside #reasons
+      ['reasons-1','reasons-2','reasons-3','reasons-4'].forEach(r=>{ const el=document.getElementById(r); if(el) el.style.display='none'});
+      const show = document.getElementById(id);
+      if(show) show.style.display='block';
+      // ensure reasons container visible
+      const reasonsContainer = qs('#reasons');
+      document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+      reasonsContainer.classList.add('active'); reasonsContainer.removeAttribute('aria-hidden');
+    }
+
+    // ========== Confetti hearts for final page ==========
+    function sprinkleConfetti(){
+      const svg = qs('#final-17 svg')||qs('.confetti svg');
+      if(!svg) return;
+      const w = svg.viewBox.baseVal.width||600; const h = svg.viewBox.baseVal.height||140;
+      for(let i=0;i<18;i++){
+        const g = document.createElementNS('http://www.w3.org/2000/svg','use');
+        g.setAttributeNS('http://www.w3.org/1999/xlink','href','#sheart');
+        const x = Math.random()*w; const y = Math.random()*h; const s = 0.6+Math.random()*1.0;
+        g.setAttribute('transform',`translate(${x},${y}) scale(${s})`);
+        g.style.fill = Math.random()>0.5? '#ff7aa0':'#ffd1ee';
+        svg.appendChild(g);
+      }
+    }
+
+    // ========== Hug animation =============
+    function setupHug(){
+      const btn = qs('#hugBtn');
+      const burst = qs('#burst');
+      btn.addEventListener('click',()=>{
+        burst.innerHTML='';
+        for(let i=0;i<18;i++){
+          const h = document.createElement('div'); h.className='h';
+          h.style.left = (50 + (Math.random()-0.5)*140) + 'px';
+          h.style.top = (120 + (Math.random()-0.5)*60) + 'px';
+          h.innerHTML = '<svg viewBox="0 0 24 24" width="48" height="48"><path d="M12 20s-7-4.6-9-7.4C0.9 9.6 4 6 7.5 6 10 6 12 8 12 8s2-2 4.5-2C20 6 23.1 9.6 21 12.6 19 15.4 12 20 12 20z" fill="#ff6fa0"/></svg>';
+          burst.appendChild(h);
+        }
+        burst.classList.add('show');
+        setTimeout(()=> burst.classList.remove('show'),1000);
+        // small audio tap for hugging (optional)
+        try{ const a = document.getElementById('bgAudio'); a.currentTime = a.currentTime + 0.2; }catch(e){}
+      });
+    }
+
+    // ========== Initialization ==========
+    document.addEventListener('DOMContentLoaded',()=>{
+      createClickableHearts(); spawnParticles(); wireNav(); sprinkleConfetti(); setupHug();
+
+      // If user interacts with page before unlocking, we still allow audio on that gesture
+      document.body.addEventListener('click',()=>{
+        try{const a = document.getElementById('bgAudio'); if(a && a.paused && clickedCount>=totalHearts) a.play().catch(()=>{});}catch(e){}
+      },{once:true});
+    });
+
+    // Accessibility: allow keyboard to move through pages (simple)
+    document.addEventListener('keydown',(e)=>{
+      if(e.key==='ArrowRight'){
+        // try go to next visible button
+        const next = document.querySelector('.page.active [data-next]'); if(next) next.click();
+      }
+      if(e.key==='ArrowLeft'){
+        const prev = document.querySelector('.page.active [data-prev]'); if(prev) prev.click();
+      }
+    });
+  </script></body>
+</html>
